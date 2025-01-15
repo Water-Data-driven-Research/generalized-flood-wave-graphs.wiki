@@ -81,4 +81,7 @@ We want to create an interactive plot which works in the following way. First, w
 
 ![water_network_thesis_3 drawio](https://github.com/user-attachments/assets/e7d8cebc-c07d-4dfd-8352-32baf324ac79)
 
-Arrows on the diagram mean instantiation. Arrows coming from the WNG building were colored blue, and arrows coming from the FWG building were colored green. This is only for visual purposes, so their crossings are not misunderstood.}
+Arrows on the diagram mean instantiation. Arrows coming from the WNG building were colored blue, and arrows coming from the FWG building were colored green. This is only for visual purposes, so their crossings are not misunderstood.
+
+## Description of classes
+
