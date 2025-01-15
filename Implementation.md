@@ -6,7 +6,7 @@ What to load:
 - null points
 - geographical coordinates of the stations
 - reg-number of each station
-- connections between rivers (explained in the next subsection, [here]())
+- connections between rivers (explained in the next subsection, [here](https://github.com/Water-Data-driven-Research/generalized-flood-wave-graphs/wiki/Implementation#connection-between-the-rivers))
 
 Not that important but we can work with it:
 
@@ -18,7 +18,7 @@ Not that important but we can work with it:
 
 First, we create the theoretical stations from the meta data (a dictionary):
 
-`'station_reg_number': \{`\
+`'station_reg_number': \{`
 
     'river_name': river_name,
     'station_name': station_name,
