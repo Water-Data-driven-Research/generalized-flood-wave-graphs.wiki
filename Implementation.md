@@ -16,7 +16,7 @@ Not that important but we can work with it:
 
 ### Stations
 
-First, we create the theoretical stations from the meta data (a dictionary):
+First, we create the theoretical stations (a dictionary) from the meta data:
 
 `'station_reg_number': \{`
 
@@ -34,14 +34,18 @@ We need a file (possibly a json) which lists the connections between the rivers 
 
 `'river_name': \{`
 
-    'add_new_highest_station': 'new_highest_station_reg_number' OR None,
-    'add_new_lowest_station': 'new_lowest_station_reg_number' OR None
+    'close_beginning': 'new_highest_station_reg_number' OR None,
+    'close_ending': 'new_lowest_station_reg_number' OR None
 
 `\}`
 
-### Completed rivers
+### Rivers and completed rivers
 
-Ordered lists of the station reg numbers. We group the stations by rivers and sort them in descending order by their heights above the Baltic Sea. Next, we append each river by the connection helper json to get the completed rivers. We save the completed rivers in a json file.
+Rivers and completed rivers are ordered lists of the station reg numbers. 
+
+We group the stations by rivers and sort them in descending order by their heights above the Baltic Sea to get the rivers.
+
+Next, we append each river by the connection helper json to get the completed rivers. We save the completed rivers in a json file.
 
 ### Building the Water Network Graph
 
@@ -85,3 +89,17 @@ Arrows on the diagram mean instantiation. Arrows coming from the WNG building we
 
 ## Description of classes
 
+### Data loading
+
+The `DataLoader` downloads all necessary data from Google Drive. Then, `DataHandler` preprocesses all data if necessary and saves them into member variables. The member variables are
+
+- `self.station_names`: dictionary, the keys are the reg numbers and the values are the station names
+- `self.river_names`: list
+- `self.time_series`: dictionary, the keys are the reg numbers and the values are the time series
+- `self.null_points`: dictionary, the keys are the reg numbers and the values are the null points
+- `self.coordinates`: {reg_number_1: {"latitude": latitude, "longitude": longitude, "height": height}, ...}
+- `self.river_connections`: explained above, [here](https://github.com/Water-Data-driven-Research/generalized-flood-wave-graphs/wiki/Implementation#connection-between-the-rivers)
+
+### Water Network Graph building
+
+The `StationRiverCreator` class 
