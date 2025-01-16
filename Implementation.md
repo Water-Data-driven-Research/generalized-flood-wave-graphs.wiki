@@ -18,7 +18,7 @@ Not that important but we can work with it:
 
 First, we create the theoretical stations (a dictionary) from the meta data:
 
-{`'station_reg_number_1': {`
+`{'station_reg_number_1': {`
 
     'river_name': river_name,
     'station_name': station_name,
@@ -106,7 +106,7 @@ The `DataLoader` downloads all necessary data from Google Drive. Then, `DataHand
 
 It will create the theoretical stations with the `create_stations()` method: 
 
-{`'station_reg_number_1': {`
+`{'station_reg_number_1': {`
 
     'river_name': river_name,
     'station_name': station_name,
