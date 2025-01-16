@@ -18,7 +18,7 @@ Not that important but we can work with it:
 
 First, we create the theoretical stations (a dictionary) from the meta data:
 
-`'station_reg_number': \{`
+{`'station_reg_number_1': {`
 
     'river_name': river_name,
     'station_name': station_name,
@@ -26,7 +26,7 @@ First, we create the theoretical stations (a dictionary) from the meta data:
     'longitude': longitude,
     'height': height_above_the_Baltic_Sea
 
-`\}`
+`}, ...}`
 
 ### Connection between the rivers
 
@@ -97,9 +97,90 @@ The `DataLoader` downloads all necessary data from Google Drive. Then, `DataHand
 - `self.river_names`: list
 - `self.time_series`: dictionary, the keys are the reg numbers and the values are the time series
 - `self.null_points`: dictionary, the keys are the reg numbers and the values are the null points
-- `self.coordinates`: {reg_number_1: {"latitude": latitude, "longitude": longitude, "height": height}, ...}
+- `self.coordinates`: `{reg_number_1: {"latitude": latitude, "longitude": longitude, "height": height}, ...}`
 - `self.river_connections`: explained above, [here](https://github.com/Water-Data-driven-Research/generalized-flood-wave-graphs/wiki/Implementation#connection-between-the-rivers)
 
 ### Water Network Graph building
 
-The `StationRiverCreator` class 
+#### `StationRiverCreator`
+
+It will create the theoretical stations with the `create_stations()` method: 
+
+{`'station_reg_number_1': {`
+
+    'river_name': river_name,
+    'station_name': station_name,
+    'latitude': latitude,
+    'longitude': longitude,
+    'height': height_above_the_Baltic_Sea
+
+`}, ...}`
+
+Then, it will create the rivers with the `create_rivers()` method. The rivers are lists of reg numbers, and the ordering is from greatest to lowest height above the Baltic Sea. 
+
+Finally, it creates the completed rivers with the `create_completed_rivers()` method using the json file describing the connections between the rivers. The completed rivers (lists) will be saved into a json file like `{f"cl_{river_name_1}": completed_river_1_list, ...}`.
+
+#### `WaterNetworkGraphBuilder`
+
+`read_completed_rivers()`: reads the completed rivers
+
+`convert_rivers_to_directed_paths()`: creates networkx directed paths from the completed rivers
+
+`join_paths()`: takes the (edge disjoint) union of all directed paths -> the result is the WNG
+
+`save_water_network_graph()`: saves the WNG if needed
+
+### Flood Wave Graph building
+
+#### `FloodWaveGraphPreparer`
+
+`find_vertices()`: runs through all time series and finds delta-peaks
+
+`find_edges()`: runs through all completed rivers and finds edges connecting delta-peaks
+
+#### `FloodWaveGraphBuilder`
+
+`read_flood_wave_graph()`: optional
+
+`build_flood_wave_graph()`: puts the pieces together
+
+`save_flood_wave_graph()`: optional
+
+### Analysis
+
+#### Type 1
+
+`WNGPathFWGPlotter` is basically the old `Plotter` class. 
+
+#### Type 2
+
+First, `FWGSelector` does spatial and temporal filtering on the FWG if needed (temporal filtering is highly recommended since working with the whole graph is difficult due to its size). Then, `FloodWaveExtractor` searches for flood waves in the weakly connected components of the graph. `FloodWaveHandler` helps it find the possible starting and ending nodes of the flood waves. After this, `FloodWaveSelector` filters the flood waves. This filtering or selection depends on what we want to analyse. Finally, `FloodWaveAnalyser` uses its `count_flood_waves()`, `get_slopes()`, `get_velocities()`, etc methods to analyse the flood waves. 
+
+#### Type 3
+
+`WNGSinkFWGPlotter` gets the subgraph of the WNG with given sink with method `get_subgraph_with_sink()`. Then, `preprocess_interactive_plot()` preprocesses data in order for us to be able to easily create an interactive plot in a notebook. 
+
+## Modules
+
+- _data_
+  - meta_data.json
+  - time_series.json
+  - connectivity.json
+- _generalized_flood_wave_graphs_
+  - _data_handling_
+    - dataloader.py
+    - data_handler.py
+  - _wng_building_
+    - station_river_creator.py
+    - water_network_graph_builder.py
+  - _fwg_building_
+    - flood_wave_graph_preparer.py
+    - flood_wave_graph_builder.py
+  - _analysis_
+    - wng_path_fwg_plotter.py
+    - fwg_selector.py
+    - flood_wave_extractor.py
+    - flood_wave_handler.py
+    - flood_wave_selector.py
+    - flood_wave_analyser.py
+    - wng_sink_fwg_plotter.py
