@@ -184,3 +184,40 @@ First, `FWGSelector` does spatial and temporal filtering on the FWG if needed (t
     - flood_wave_selector.py
     - flood_wave_analyser.py
     - wng_sink_fwg_plotter.py
+
+## Steps of implementation
+
+### Step 0
+
+- restructure all data in two files: one containing all water level time series and one containing all meta data
+- upload the files to Google Drive
+
+### PR 1
+
+- create class skeletons
+- implement data loading 
+
+### PR 2 
+
+- implement the creation of the following data structures:
+  - stations
+  - rivers
+  - completed rivers
+  - WNG
+
+### PR 3
+
+- implement the vertex and edge-finding functions for the FWG
+
+### PR 4
+
+- build the FWG
+- implement analysis type 1
+
+### PR 5 
+
+- implement analysis type 2
+
+### PR 6
+
+- implement analysis type 3
