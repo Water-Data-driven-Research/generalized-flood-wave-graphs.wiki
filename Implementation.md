@@ -95,7 +95,7 @@ The `DataLoader` downloads all necessary data from Google Drive. Then, `DataHand
 
 - `self.station_names`: dictionary, the keys are the reg numbers and the values are the station names
 - `self.river_names`: list
-- `self.time_series`: dictionary, the keys are the reg numbers and the values are the time series
+- `self.time_series`: pandas DataFrame containing the time series
 - `self.null_points`: dictionary, the keys are the reg numbers and the values are the null points
 - `self.coordinates`: `{reg_number_1: {"latitude": latitude, "longitude": longitude, "height": height}, ...}`
 - `self.river_connections`: explained above, [here](https://github.com/Water-Data-driven-Research/generalized-flood-wave-graphs/wiki/Implementation#connection-between-the-rivers)
