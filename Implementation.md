@@ -32,12 +32,12 @@ First, we create the theoretical stations (a dictionary) from the meta data:
 
 We need a file (possibly a json) which lists the connections between the rivers in the following way. Given a river R, we might have to add one or two stations to it in order to get its completed version. We can achieve this by creating a helper json file with key-value pairs like:
 
-`'river_name': \{`
+`'river_name': {`
 
     'close_beginning': 'new_highest_station_reg_number' OR None,
     'close_ending': 'new_lowest_station_reg_number' OR None
 
-`\}`
+`}`
 
 ### Rivers and completed rivers
 
