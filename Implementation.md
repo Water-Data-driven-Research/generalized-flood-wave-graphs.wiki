@@ -166,7 +166,7 @@ First, `FWGSelector` does spatial and temporal filtering on the FWG if needed (t
   - meta_data.json
   - time_series.json
   - connectivity.json
-- _generalized_flood_wave_graphs_
+- _src_
   - _data_handling_
     - dataloader.py
     - data_handler.py
