@@ -163,8 +163,8 @@ First, `FWGSelector` does spatial and temporal filtering on the FWG if needed (t
 ## Modules
 
 - _data_
-  - meta_data.json
-  - time_series.json
+  - meta_data.csv
+  - time_series.csv
   - connectivity.json
 - _src_
   - _data_handling_
