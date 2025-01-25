@@ -126,29 +126,29 @@ Then, `DataHandler` preprocesses all data if necessary and saves them into membe
 
 #### `WaterNetworkGraphBuilder`
 
--`read_completed_rivers()`: reads the completed rivers
+- `read_completed_rivers()`: reads the completed rivers
 
--`convert_rivers_to_directed_paths()`: creates networkx directed paths from the completed rivers
+- `convert_rivers_to_directed_paths()`: creates networkx directed paths from the completed rivers
 
--`join_paths()`: takes the (edge disjoint) union of all directed paths -> the result is the WNG
+- `join_paths()`: takes the (edge disjoint) union of all directed paths -> the result is the WNG
 
--`save_water_network_graph()`: saves the WNG if needed
+- `save_water_network_graph()`: saves the WNG if needed
 
 ### Flood Wave Graph building
 
 #### `FloodWaveGraphPreparer`
 
--`find_vertices()`: runs through all time series and finds delta-peaks
+- `find_vertices()`: runs through all time series and finds delta-peaks
 
--`find_edges()`: runs through all completed rivers and finds edges connecting delta-peaks
+- `find_edges()`: runs through all completed rivers and finds edges connecting delta-peaks
 
 #### `FloodWaveGraphBuilder`
 
--`read_flood_wave_graph()`: optional
+- `read_flood_wave_graph()`: optional
 
--`build_flood_wave_graph()`: puts the pieces together
+- `build_flood_wave_graph()`: puts the pieces together
 
--`save_flood_wave_graph()`: optional
+- `save_flood_wave_graph()`: optional
 
 ### Analysis
 
@@ -169,9 +169,9 @@ After this, `FloodWaveSelector` filters the flood waves. This filtering or selec
 
 Finally, `FloodWaveAnalyser` uses its 
 
--`count_flood_waves()`, 
--`get_slopes()`, 
--`get_velocities()`
+- `count_flood_waves()`, 
+- `get_slopes()`, 
+- `get_velocities()`
 
 methods to analyse the flood waves. 
 
@@ -179,11 +179,11 @@ methods to analyse the flood waves.
 
 `WNGSinkFWGPlotter` gets the subgraph of the WNG with given sink with method 
 
--`get_subgraph_with_sink()`. 
+- `get_subgraph_with_sink()`. 
 
 Then, 
 
--`preprocess_interactive_plot()` 
+- `preprocess_interactive_plot()` 
 
 preprocesses data in order for us to be able to easily create an interactive plot in a notebook. 
 
