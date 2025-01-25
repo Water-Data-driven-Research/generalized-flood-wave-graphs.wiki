@@ -91,7 +91,12 @@ Arrows on the diagram mean instantiation. Arrows coming from the WNG building we
 
 ### Data loading
 
-The `DataLoader` downloads all necessary data from Google Drive. Then, `DataHandler` preprocesses all data if necessary and saves them into member variables. The member variables are
+The `DataLoader` downloads and reads all necessary data from Google Drive with the following methods:
+
+- `download_data()`
+- `read_data()`
+
+Then, `DataHandler` preprocesses all data if necessary and saves them into member variables. The member variables are
 
 - `self.station_names`: dictionary, the keys are the reg numbers and the values are the station names
 - `self.river_names`: list
@@ -103,7 +108,7 @@ The `DataLoader` downloads all necessary data from Google Drive. Then, `DataHand
 
 #### `StationRiverCreator`
 
-It will create the theoretical stations with the `create_stations()` method: 
+- `create_stations()` creates the theoretical stations:
 
 `{'station_reg_number_1': {`
 
@@ -115,35 +120,35 @@ It will create the theoretical stations with the `create_stations()` method:
 
 `}, ...}`
 
-Then, it will create the rivers with the `create_rivers()` method. The rivers are lists of reg numbers, and the ordering is from greatest to lowest height above the Baltic Sea. 
+- `create_rivers()` creates the rivers. The rivers are lists of reg numbers, and the ordering is from greatest to lowest height above the Baltic Sea. 
 
-Finally, it creates the completed rivers with the `create_completed_rivers()` method using the json file describing the connections between the rivers. The completed rivers (lists) will be saved into a json file like `{f"cl_{river_name_1}": completed_river_1_list, ...}`.
+- `create_completed_rivers()` creates the completed rivers using the json file describing the connections between the rivers. The completed rivers (lists) will be saved into a json file like `{f"cl_{river_name_1}": completed_river_1_list, ...}`.
 
 #### `WaterNetworkGraphBuilder`
 
-`read_completed_rivers()`: reads the completed rivers
+-`read_completed_rivers()`: reads the completed rivers
 
-`convert_rivers_to_directed_paths()`: creates networkx directed paths from the completed rivers
+-`convert_rivers_to_directed_paths()`: creates networkx directed paths from the completed rivers
 
-`join_paths()`: takes the (edge disjoint) union of all directed paths -> the result is the WNG
+-`join_paths()`: takes the (edge disjoint) union of all directed paths -> the result is the WNG
 
-`save_water_network_graph()`: saves the WNG if needed
+-`save_water_network_graph()`: saves the WNG if needed
 
 ### Flood Wave Graph building
 
 #### `FloodWaveGraphPreparer`
 
-`find_vertices()`: runs through all time series and finds delta-peaks
+-`find_vertices()`: runs through all time series and finds delta-peaks
 
-`find_edges()`: runs through all completed rivers and finds edges connecting delta-peaks
+-`find_edges()`: runs through all completed rivers and finds edges connecting delta-peaks
 
 #### `FloodWaveGraphBuilder`
 
-`read_flood_wave_graph()`: optional
+-`read_flood_wave_graph()`: optional
 
-`build_flood_wave_graph()`: puts the pieces together
+-`build_flood_wave_graph()`: puts the pieces together
 
-`save_flood_wave_graph()`: optional
+-`save_flood_wave_graph()`: optional
 
 ### Analysis
 
@@ -153,11 +158,34 @@ Finally, it creates the completed rivers with the `create_completed_rivers()` me
 
 #### Type 2
 
-First, `FWGSelector` does spatial and temporal filtering on the FWG if needed (temporal filtering is highly recommended since working with the whole graph is difficult due to its size). Then, `FloodWaveExtractor` searches for flood waves in the weakly connected components of the graph. `FloodWaveHandler` helps it find the possible starting and ending nodes of the flood waves. After this, `FloodWaveSelector` filters the flood waves. This filtering or selection depends on what we want to analyse. Finally, `FloodWaveAnalyser` uses its `count_flood_waves()`, `get_slopes()`, `get_velocities()`, etc methods to analyse the flood waves. 
+First, `FWGSelector` does spatial and temporal filtering on the FWG if needed (temporal filtering is highly recommended since working with the whole graph is difficult due to its size). 
+
+- `select_time_interval(start_date: str, end_date: str)` for temporal filtering
+- `select_wng_path(path)` for spatial filtering
+
+Then, `FloodWaveExtractor` searches for flood waves in the weakly connected components of the graph. `FloodWaveHandler` helps it find the possible starting and ending nodes of the flood waves. 
+
+After this, `FloodWaveSelector` filters the flood waves. This filtering or selection depends on what we want to analyse. 
+
+Finally, `FloodWaveAnalyser` uses its 
+
+-`count_flood_waves()`, 
+-`get_slopes()`, 
+-`get_velocities()`
+
+methods to analyse the flood waves. 
 
 #### Type 3
 
-`WNGSinkFWGPlotter` gets the subgraph of the WNG with given sink with method `get_subgraph_with_sink()`. Then, `preprocess_interactive_plot()` preprocesses data in order for us to be able to easily create an interactive plot in a notebook. 
+`WNGSinkFWGPlotter` gets the subgraph of the WNG with given sink with method 
+
+-`get_subgraph_with_sink()`. 
+
+Then, 
+
+-`preprocess_interactive_plot()` 
+
+preprocesses data in order for us to be able to easily create an interactive plot in a notebook. 
 
 ## Modules
 
