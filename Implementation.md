@@ -83,9 +83,7 @@ We want to create an interactive plot which works in the following way. First, w
 
 # Implementation diagram
 
-![water_network_thesis_3 drawio](https://github.com/user-attachments/assets/e7d8cebc-c07d-4dfd-8352-32baf324ac79)
-
-Arrows on the diagram mean instantiation. Arrows coming from the WNG building were colored blue, and arrows coming from the FWG building were colored green. This is only for visual purposes, so their crossings are not misunderstood.
+![water_network_thesis drawio](https://github.com/user-attachments/assets/407ba790-75ab-49c9-8740-9d2e1fdc2d07)
 
 ## Description of classes
 
@@ -103,6 +101,8 @@ Then, `DataHandler` preprocesses all data if necessary and saves them into membe
 - `self.time_series`: pandas DataFrame containing the time series
 - `self.coordinates`: `{reg_number_1: {"EOVx": eovx, "EOVy": eovy, "null_point": null_point}, ...}`
 - `self.river_connections`: explained above, [here](https://github.com/Water-Data-driven-Research/generalized-flood-wave-graphs/wiki/Implementation#connection-between-the-rivers)
+
+`GeneratedDataLoader` loads generated gpickle files such as rivers, completed rivers, the WNG or the FWG. 
 
 ### Water Network Graph building
 
