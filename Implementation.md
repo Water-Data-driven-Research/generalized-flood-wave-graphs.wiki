@@ -83,7 +83,7 @@ We want to create an interactive plot which works in the following way. First, w
 
 # Implementation diagram
 
-![water_network_thesis drawio](https://github.com/user-attachments/assets/407ba790-75ab-49c9-8740-9d2e1fdc2d07)
+![water_network_thesis drawio (1)](https://github.com/user-attachments/assets/6f199b75-acb2-40b6-aa38-2aaedb13091e)
 
 ## Description of classes
 
@@ -197,6 +197,7 @@ preprocesses data in order for us to be able to easily create an interactive plo
   - _data_handling_
     - dataloader.py
     - data_handler.py
+    - generated_dataloader.py
   - _wng_building_
     - station_river_creator.py
     - water_network_graph_builder.py
@@ -239,6 +240,7 @@ preprocesses data in order for us to be able to easily create an interactive plo
 ### PR 4
 
 - build the FWG
+- implement `GeneratedDataLoader`
 - implement analysis type 1
 
 ### PR 5 
