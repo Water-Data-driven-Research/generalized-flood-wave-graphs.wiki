@@ -34,8 +34,8 @@ We need a file (possibly a json) which lists the connections between the rivers 
 
 `'river_name': {`
 
-    'close_beginning': 'new_highest_station_reg_number' OR None,
-    'close_ending': 'new_lowest_station_reg_number' OR None
+    'close_beginning': 'new_highest_station_reg_number' OR 0,
+    'close_ending': 'new_lowest_station_reg_number' OR 0
 
 `}`
 
