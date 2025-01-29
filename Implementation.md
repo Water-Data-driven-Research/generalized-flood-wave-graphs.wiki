@@ -87,7 +87,7 @@ We want to create an interactive plot which works in the following way. First, w
 
 # Implementation diagram
 
-![water_network_thesis drawio (1)](https://github.com/user-attachments/assets/6f199b75-acb2-40b6-aa38-2aaedb13091e)
+![water_network_thesis drawio (2)](https://github.com/user-attachments/assets/b685601a-fcde-43da-a6ea-8f119421590b)
 
 ## Description of classes
 
@@ -106,7 +106,7 @@ Then, `DataHandler` preprocesses all data if necessary and saves them into membe
 - `self.coordinates`: `{reg_number_1: {"EOVx": eovx, "EOVy": eovy, "null_point": null_point}, ...}`
 - `self.river_connections`: explained above, [here](https://github.com/Water-Data-driven-Research/generalized-flood-wave-graphs/wiki/Implementation#connection-between-the-rivers)
 
-`GeneratedDataLoader` loads generated gpickle files such as rivers, completed rivers, the WNG or the FWG. 
+`GeneratedDataHandler` loads and saves generated gpickle files such as rivers, completed rivers, the WNG or the FWG. 
 
 ### Water Network Graph building
 
