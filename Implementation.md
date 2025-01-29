@@ -14,6 +14,10 @@ Not that important but we can work with it:
 
 ## Building the graphs
 
+### Coordinates
+
+We use Uniform National Projection (Egységes Országos Vetület (EOV) in Hungarian). The coordinate axes are oriented in a north-east (NE) direction, meaning the positive X-axis points north, and the positive Y-axis points east.
+
 ### Stations
 
 First, we create the theoretical stations (a dictionary) from the meta data:
@@ -22,9 +26,9 @@ First, we create the theoretical stations (a dictionary) from the meta data:
 
     'river_name': river_name,
     'station_name': station_name,
-    'latitude': latitude,
-    'longitude': longitude,
-    'height': height_above_the_Baltic_Sea
+    'EOVy': eovy,
+    'EOVx': eovx,
+    'null_point': null_point
 
 `}, ...}`
 
