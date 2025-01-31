@@ -87,18 +87,17 @@ We want to create an interactive plot which works in the following way. First, w
 
 # Implementation diagram
 
-![water_network_thesis drawio (2)](https://github.com/user-attachments/assets/b685601a-fcde-43da-a6ea-8f119421590b)
+![water_network_thesis drawio (3)](https://github.com/user-attachments/assets/0ddcf055-3ba7-4bab-b41f-574ea46423f5)
 
 ## Description of classes
 
 ### Data loading
 
-The `DataLoader` downloads and reads all necessary data from Google Drive with the following methods:
+The `DataDownloader` downloads and all necessary data from Google Drive with its `download_data()` method.
 
-- `download_data()`
-- `read_data()`
+Then, the `DataLoader` loads the downloaded data with its `load_data()` method.
 
-Then, `DataHandler` preprocesses all data if necessary and saves them into member variables. The member variables are
+Then, `DataHandler` preprocesses all data if necessary and saves them into the member variables of `DataInterface`. The member variables are
 
 - `self.station_names`: dictionary, the keys are the reg numbers and the values are the station names
 - `self.river_names`: list
@@ -106,7 +105,7 @@ Then, `DataHandler` preprocesses all data if necessary and saves them into membe
 - `self.coordinates`: `{reg_number_1: {"EOVx": eovx, "EOVy": eovy, "null_point": null_point}, ...}`
 - `self.river_connections`: explained above, [here](https://github.com/Water-Data-driven-Research/generalized-flood-wave-graphs/wiki/Implementation#connection-between-the-rivers)
 
-`GeneratedDataHandler` loads and saves generated gpickle files such as rivers, completed rivers, the WNG or the FWG. 
+`GeneratedDataLoader` loads and saves generated gpickle files such as rivers, completed rivers, the WNG or the FWG. 
 
 ### Water Network Graph building
 
@@ -128,15 +127,14 @@ Then, `DataHandler` preprocesses all data if necessary and saves them into membe
 
 - `create_completed_rivers()` creates the completed rivers using the json file describing the connections between the rivers. The completed rivers (lists) will be saved into a json file like `{f"cl_{river_name_1}": completed_river_1_list, ...}`.
 
+The results are saved into the member variables of `StationRiverDataInterface`.
+
 #### `WaterNetworkGraphBuilder`
 
-- `read_completed_rivers()`: reads the completed rivers
-
-- `convert_rivers_to_directed_paths()`: creates networkx directed paths from the completed rivers
-
-- `join_paths()`: takes the (edge disjoint) union of all directed paths -> the result is the WNG
-
-- `save_water_network_graph()`: saves the WNG if needed
+- `create_vertex_graph()`: creates and saves the graph containing the isolated nodes
+- `create_river_paths()`: creates and saves the graphs containing the river paths
+- `create_completed_river_paths()`: creates and saves the graphs containing the completed river paths
+- `create_water_network_graph()`: creates and saves the WNG 
 
 ### Flood Wave Graph building
 
