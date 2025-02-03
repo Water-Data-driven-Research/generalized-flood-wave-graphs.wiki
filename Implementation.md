@@ -87,7 +87,7 @@ We want to create an interactive plot which works in the following way. First, w
 
 # Implementation diagram
 
-![water_network_thesis drawio (3)](https://github.com/user-attachments/assets/0ddcf055-3ba7-4bab-b41f-574ea46423f5)
+![water_network_thesis drawio (4)](https://github.com/user-attachments/assets/be194c02-7cf1-400d-b69f-e3de9fda1abf)
 
 ## Description of classes
 
@@ -136,6 +136,8 @@ The results are saved into the member variables of `StationRiverDataInterface`.
 - `create_completed_river_paths()`: creates and saves the graphs containing the completed river paths
 - `create_water_network_graph()`: creates and saves the WNG 
 
+The results are saved in the generated folder and into the member variables of `WNGDataInterface`.
+
 ### Flood Wave Graph building
 
 #### `FloodWaveGraphPreparer`
@@ -144,6 +146,8 @@ The results are saved into the member variables of `StationRiverDataInterface`.
 
 - `find_edges()`: runs through all completed rivers and finds edges connecting delta-peaks
 
+Results are saved into the member variables of `FWGPreparerDataInterface`.
+
 #### `FloodWaveGraphBuilder`
 
 - `read_flood_wave_graph()`: optional
@@ -151,6 +155,8 @@ The results are saved into the member variables of `StationRiverDataInterface`.
 - `build_flood_wave_graph()`: puts the pieces together
 
 - `save_flood_wave_graph()`: optional
+
+Results are saved into the member variables of `FWGDataInterface`.
 
 ### Analysis
 
