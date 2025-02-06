@@ -244,11 +244,10 @@ preprocesses data in order for us to be able to easily create an interactive plo
 ### PR 3
 
 - implement the vertex and edge-finding functions for the FWG
+- build the FWG
 
 ### PR 4
 
-- build the FWG
-- implement `GeneratedDataLoader`
 - implement analysis type 1
 
 ### PR 5 
