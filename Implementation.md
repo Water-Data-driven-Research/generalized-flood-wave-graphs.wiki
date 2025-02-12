@@ -195,6 +195,12 @@ Then,
 
 preprocesses data in order for us to be able to easily create an interactive plot in a notebook. 
 
+## Actions
+
+The following functionalities are tested. 
+
+- for a pre-defined 15 elements long time series, the FWG building algorithm finds the right nodes and edges
+
 ## Modules
 
 - _data_
