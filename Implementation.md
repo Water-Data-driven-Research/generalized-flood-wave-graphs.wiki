@@ -87,7 +87,7 @@ We want to create an interactive plot which works in the following way. First, w
 
 # Implementation diagram
 
-![water_network_thesis drawio (4)](https://github.com/user-attachments/assets/be194c02-7cf1-400d-b69f-e3de9fda1abf)
+![water_network_thesis drawio (5)](https://github.com/user-attachments/assets/2e7fffbf-2fde-4843-b021-1836c8ef6c84)
 
 ## Description of classes
 
