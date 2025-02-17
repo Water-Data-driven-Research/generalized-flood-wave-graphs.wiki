@@ -87,7 +87,9 @@ We want to create an interactive plot which works in the following way. First, w
 
 # Implementation diagram
 
-![water_network_thesis drawio (5)](https://github.com/user-attachments/assets/2e7fffbf-2fde-4843-b021-1836c8ef6c84)
+![water_network_thesis drawio (6)](https://github.com/user-attachments/assets/6fd6a236-4bb4-4d54-a12b-98e4c6901f6d)
+
+Thick red arrows mean inheritance.
 
 ## Description of classes
 
@@ -160,18 +162,19 @@ Results are saved into the member variables of `FWGDataInterface`.
 
 ### Analysis
 
+Each analysis block starts with a filtering of the FWG. `FWGSelectorBase` does spatial and temporal filtering on the Flood Wave Graph. The temporal filtering is straightforward (keeps nodes between two dates). For the spatial filtering, we create multiple child classes that first filter the WNG. After the filtering of the WNG, each class runs the base run function, which filters the FWG in the desired way.
+
+- `WNGPathFWGSelector` looks for a path between two nodes in the WNG. If there are multiple paths between the nodes, choose one with the help of the `through` variable, which is a list of additional nodes that specify which nodes we would like the path to go **through**. 
+- `WNGArbitraryFWGSelector` filters the WNG by a list of nodes.
+- `WNGSinkFWGSelector` looks for the maximal subgraph of the WNG with a given sink.
+
 #### Type 1
 
 `WNGPathFWGPlotter` is basically the old `Plotter` class. 
 
 #### Type 2
 
-First, `FWGSelector` does spatial and temporal filtering on the FWG if needed (temporal filtering is highly recommended since working with the whole graph is difficult due to its size). 
-
-- `select_time_interval(start_date: str, end_date: str)` for temporal filtering
-- `select_wng_path(path)` for spatial filtering
-
-Then, `FloodWaveExtractor` searches for flood waves in the weakly connected components of the graph. `FloodWaveHandler` helps it find the possible starting and ending nodes of the flood waves. 
+`FloodWaveExtractor` searches for flood waves in the weakly connected components of the graph. `FloodWaveHandler` helps it find the possible starting and ending nodes of the flood waves. 
 
 After this, `FloodWaveSelector` filters the flood waves. This filtering or selection depends on what we want to analyse. 
 
