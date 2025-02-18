@@ -87,7 +87,7 @@ We want to create an interactive plot which works in the following way. First, w
 
 # Implementation diagram
 
-![water_network_thesis drawio (6)](https://github.com/user-attachments/assets/6fd6a236-4bb4-4d54-a12b-98e4c6901f6d)
+![water_network_thesis drawio (7)](https://github.com/user-attachments/assets/95eede32-55fc-4cae-8ed2-1511bb182174)
 
 Thick red arrow means inheritance.
 
@@ -170,7 +170,7 @@ Each analysis block starts with a filtering of the FWG. `FWGSelectorBase` does s
 
 #### Type 1
 
-`WNGPathFWGPlotter` is basically the old `Plotter` class. 
+`WNGPathFWGPositionCreator` creates the positions of nodes for plotting. The plotting happens in the test notebook. 
 
 #### Type 2
 
