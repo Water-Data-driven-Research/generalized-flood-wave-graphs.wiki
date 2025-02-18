@@ -87,7 +87,7 @@ We want to create an interactive plot which works in the following way. First, w
 
 # Implementation diagram
 
-![water_network_thesis drawio (7)](https://github.com/user-attachments/assets/95eede32-55fc-4cae-8ed2-1511bb182174)
+![water_network_thesis drawio (8)](https://github.com/user-attachments/assets/fbde5759-dd82-485e-b897-673c60c7a090)
 
 Thick red arrow means inheritance.
 
