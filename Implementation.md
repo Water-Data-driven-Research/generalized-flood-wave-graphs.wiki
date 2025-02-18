@@ -165,7 +165,6 @@ Results are saved into the member variables of `FWGDataInterface`.
 Each analysis block starts with a filtering of the FWG. `FWGSelectorBase` does spatial and temporal filtering on the Flood Wave Graph. The temporal filtering is straightforward (keeps nodes between two dates). For the spatial filtering, we create multiple child classes that first filter the WNG. After the filtering of the WNG, each class runs the base run function, which filters the FWG in the desired way.
 
 - `WNGPathFWGSelector` looks for a path between two nodes in the WNG. If there are multiple paths between the nodes, we choose one with the help of the `through` variable, which is a list of additional nodes that specify which nodes we would like the path to go **through**. 
-- `WNGArbitraryFWGSelector` filters the WNG by a list of nodes.
 - `WNGSinkFWGSelector` looks for the maximal subgraph of the WNG with a given sink.
 
 #### Type 1
