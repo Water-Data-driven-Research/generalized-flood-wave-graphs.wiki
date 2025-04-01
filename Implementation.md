@@ -202,6 +202,11 @@ preprocesses data in order for us to be able to easily create an interactive plo
 The following functionalities are tested. 
 
 - for a pre-defined 15 elements long time series, the FWG building algorithm finds the right nodes and edges
+- WNG and FWG path filtering is successful
+- Flood wave extraction is successful
+- Flood wave selection by impacted stations is successful
+- Flood wave selection by duration is successful
+- `FloodWaveAnalyser` returns the correct values 
 
 ## Modules
 
