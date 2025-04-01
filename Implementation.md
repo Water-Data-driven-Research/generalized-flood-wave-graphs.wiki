@@ -221,13 +221,19 @@ The following functionalities are tested.
     - flood_wave_graph_preparer.py
     - flood_wave_graph_builder.py
   - _analysis_
-    - wng_path_fwg_plotter.py
-    - fwg_selector.py
-    - flood_wave_extractor.py
-    - flood_wave_handler.py
-    - flood_wave_selector.py
-    - flood_wave_analyser.py
-    - wng_sink_fwg_plotter.py
+    - _dynamic_
+      - fwg_selector_base.py
+      - wng_path_fwg_selector.py
+      - wng_sink_fwg_selector.py
+    - _static_
+      - flood_wave_analyser.py
+      - flood_wave_extractor.py
+      - flood_wave_extractor_interface.py
+      - flood_wave_selector.py
+      - position_creator.py
+    - _utils_
+      - wng_path_fwg_plot_preparer.py
+      - wng_sink_fwg_plot_preparer.py
 
 ## Steps of implementation
 
