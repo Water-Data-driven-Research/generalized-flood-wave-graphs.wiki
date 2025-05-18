@@ -177,13 +177,7 @@ Each analysis block starts with a filtering of the FWG. `FWGSelectorBase` does s
 
 After this, `FloodWaveSelector` filters the flood waves. This filtering or selection depends on what we want to analyse. 
 
-Finally, `FloodWaveAnalyser` uses its 
-
-- `count_flood_waves()`, 
-- `get_slopes()`, 
-- `get_velocities()`
-
-methods to analyse the flood waves. 
+Finally, `FloodWaveAnalyser` analyses the amounts and lengths of the flood waves. 
 
 #### Type 3
 
